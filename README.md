@@ -11,7 +11,9 @@ then patrols it**, while a safety layer guards every velocity command.
 
 > Fully simulated — no hardware required.
 
-<!-- Add a GIF here once you have recorded a run: docs/demo.gif -->
+![Map of the warehouse built autonomously by Sentinel](docs/explored_map.png)
+
+*Map built by the robot itself through frontier exploration + SLAM Toolbox.*
 
 ---
 

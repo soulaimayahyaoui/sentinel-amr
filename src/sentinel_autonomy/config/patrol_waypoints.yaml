@@ -1,0 +1,10 @@
+# Patrol route through the warehouse (map frame, metres / radians).
+# Tip: use the "Publish Point" tool in RViz to pick new coordinates.
+frame_id: map
+waypoints:
+  - {name: dock,          x: -8.5, y:  0.0, yaw: 0.0}
+  - {name: north_west,    x: -6.0, y:  5.5, yaw: 0.0}
+  - {name: north_east,    x:  6.0, y:  5.5, yaw: -0.785}
+  - {name: east_bay,      x:  8.5, y:  0.0, yaw: -1.571}
+  - {name: south_east,    x:  6.0, y: -5.5, yaw: 3.1416}
+  - {name: south_west,    x: -6.0, y: -5.5, yaw: 1.571}

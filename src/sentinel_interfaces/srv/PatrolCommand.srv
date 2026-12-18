@@ -1,0 +1,10 @@
+# Control the patrol mission at runtime.
+uint8 START=0
+uint8 PAUSE=1
+uint8 RESUME=2
+uint8 STOP=3
+
+uint8 command
+---
+bool success
+string message

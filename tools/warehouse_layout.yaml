@@ -1,0 +1,27 @@
+# Single source of truth for the warehouse.
+# generate_world_and_map.py turns this into:
+#   - the Gazebo world  (src/sentinel_gazebo/worlds/warehouse.world)
+#   - the reference map (src/sentinel_navigation/maps/warehouse.pgm/.yaml)
+# Every obstacle is an axis-aligned box: centre (x, y), size (sx, sy), height h.
+
+world_name: warehouse
+size: {x: 20.0, y: 14.0}         # interior dimensions (m), centred on the origin
+wall_thickness: 0.2
+wall_height: 1.0
+map_resolution: 0.05             # m / pixel
+map_margin: 0.5                  # unknown border around the walls (m)
+
+obstacles:
+  # Storage racks
+  - {name: rack_nw,     x: -6.0, y:  3.5, sx: 4.0, sy: 0.8, h: 1.8, color: Gazebo/Wood}
+  - {name: rack_sw,     x: -6.0, y: -3.5, sx: 4.0, sy: 0.8, h: 1.8, color: Gazebo/Wood}
+  - {name: rack_n,      x:  0.0, y:  4.0, sx: 5.0, sy: 0.8, h: 1.8, color: Gazebo/Wood}
+  - {name: rack_s,      x:  0.0, y: -4.0, sx: 5.0, sy: 0.8, h: 1.8, color: Gazebo/Wood}
+  - {name: rack_ne,     x:  6.0, y:  3.5, sx: 4.0, sy: 0.8, h: 1.8, color: Gazebo/Wood}
+  - {name: rack_se,     x:  6.0, y: -3.5, sx: 4.0, sy: 0.8, h: 1.8, color: Gazebo/Wood}
+  # Partition wall splitting the east bay
+  - {name: partition,   x:  3.5, y:  0.0, sx: 0.2, sy: 3.0, h: 1.0, color: Gazebo/Grey}
+  # Loose clutter
+  - {name: pallet_1,    x: -2.5, y:  1.5, sx: 0.8, sy: 0.8, h: 0.6, color: Gazebo/Red}
+  - {name: pillar_1,    x: -3.0, y: -1.8, sx: 0.5, sy: 0.5, h: 2.0, color: Gazebo/Grey}
+  - {name: pallet_2,    x:  8.6, y:  5.6, sx: 1.0, sy: 1.0, h: 0.6, color: Gazebo/Red}

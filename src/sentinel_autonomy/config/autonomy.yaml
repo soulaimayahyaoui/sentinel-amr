@@ -1,0 +1,45 @@
+patrol_manager:
+  ros__parameters:
+    use_sim_time: true
+    loop: true
+    max_loops: 3            # 0 = patrol forever
+    dwell_time: 2.0         # seconds spent at each waypoint
+    max_retries: 2          # retries before skipping a waypoint
+    goal_timeout: 90.0      # seconds
+    autostart: true
+
+safety_governor:
+  ros__parameters:
+    use_sim_time: true
+    stop_distance: 0.35     # from lidar centre (robot front is at ~0.15 m)
+    slow_distance: 0.80
+    min_slow_factor: 0.25
+    sector_half_angle_deg: 30.0
+    scan_timeout: 0.5
+    cmd_timeout: 0.5
+    rate: 20.0
+
+frontier_explorer:
+  ros__parameters:
+    use_sim_time: true
+    global_frame: map
+    robot_frame: base_footprint
+    coarsen_factor: 4         # frontiers searched on 0.20 m cells (map is 0.05 m)
+    min_frontier_size: 3      # in coarse cells -> 0.6 m
+    free_threshold: 25
+    size_weight: 1.0
+    distance_weight: 1.0
+    min_goal_distance: 0.5
+    blacklist_radius: 0.6
+    goal_timeout: 60.0
+    planning_period: 2.0
+    empty_checks_to_finish: 5
+    save_map: true
+    map_save_path: ~/sentinel_maps/warehouse_explored
+    return_home: true
+
+mission_recorder:
+  ros__parameters:
+    use_sim_time: true
+    output_dir: ~/.ros/sentinel_reports
+    odom_topic: odometry/filtered
